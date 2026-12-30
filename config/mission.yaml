@@ -1,0 +1,28 @@
+detector_node:
+  ros__parameters:
+    object_class: fire hydrant
+    score_threshold: 0.5
+
+mission_node:
+  ros__parameters:
+    # Camera
+    image_width: 416
+    image_height: 312
+    camera_tilt: 0.26            # rad, upwards
+    horizontal_fov: 1.085595     # rad
+    camera_min_range: 0.9        # m, closer objects do not fit in the picture
+    camera_range: 3.0            # m, objects further away are too uncertain
+
+    # Exploration
+    clearance: 0.32              # m, goals keep this distance to obstacles
+    min_frontier: 0.5            # m, ignore smaller openings
+    min_unseen: 0.25             # m2, ignore smaller spots the camera missed
+    size_gain: 0.5               # how much a big area may cost in extra driving
+    goal_timeout: 60.0           # s
+
+    # Object
+    object_radius: 0.12          # m, from its surface to its centre
+    sightings_needed: 8          # detections at the same place before it counts
+    sighting_radius: 0.4         # m
+    approach_distance: 1.5       # m
+    results_name: mission_result
